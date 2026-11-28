@@ -100,7 +100,7 @@ a{color:inherit}
 
 /* tipografia */
 .eyebrow{font:700 13px/1.3 var(--font);letter-spacing:.22em;text-transform:uppercase;color:var(--accent-text);margin:0 0 14px;display:flex;align-items:center;gap:12px}
-.eyebrow::before{content:"";width:28px;height:2px;background:var(--allus-laranja);flex:none}
+.eyebrow::before{content:"";width:27px;height:13px;background:var(--allus-laranja);flex:none;-webkit-mask:url(../img/orn/barra.svg) repeat-x left center/13px 13px;mask:url(../img/orn/barra.svg) repeat-x left center/13px 13px}
 .on-dark .eyebrow{color:var(--allus-laranja)}
 h1,h2,h3{line-height:1.12;letter-spacing:-.01em;margin:0}
 .display{font-size:clamp(40px,min(6vw,9.5vh),80px);font-weight:700;letter-spacing:-.025em}
@@ -137,22 +137,6 @@ p{margin:0 0 1em}
 .hero-foot small{font-size:13.5px;color:var(--cinza-texto-esc)}
 @media (max-width:1100px){.hero-foot .wrap{grid-template-columns:repeat(2,1fr)}.hero-foot a:nth-child(3){border-left:0;padding-left:0}.hero-foot a:nth-child(n+3){border-top:1px solid var(--grafite-3)}}
 @media (max-width:560px){.hero-foot .wrap{grid-template-columns:1fr}.hero-foot a{border-left:0;padding:14px 0}.hero-foot a + a{border-top:1px solid var(--grafite-3)}}
-/* faixas paralelas diagonais (linguagem das capas e dos traços do símbolo): elemento gráfico, não o logo */
-.hero-art{position:absolute;z-index:1;top:0;bottom:0;right:0;width:50%;pointer-events:none;--s:38%}
-.hero-art span{position:absolute;inset:0;background:var(--allus-laranja);
-  clip-path:polygon(calc(var(--x) + var(--s)) 0,calc(var(--x) + var(--w) + var(--s)) 0,calc(var(--x) + var(--w)) 100%,var(--x) 100%)}
-.hero-art .b1{--x:22%;--w:13%}
-.hero-art .b2{--x:41%;--w:4%}
-.hero-art .b3{--x:50%;--w:4%;opacity:.55}
-.hero-art .b4{--x:60%;--w:30%;background:var(--grafite-2)}
-.hero-art .grid{clip-path:none;background:repeating-linear-gradient(120deg,transparent 0 46px,rgba(255,255,255,.04) 46px 47px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
-@media (max-width:900px){
-  .hero{min-height:auto}
-  .hero > .wrap{padding-top:0;padding-bottom:40px}
-  .hero-art{position:relative;display:block;width:auto;height:112px;margin:0 0 36px;--s:12%}
-  .hero-art .b1{--x:46%;--w:16%}.hero-art .b2{--x:66%;--w:4.5%}.hero-art .b3{--x:73%;--w:4.5%}.hero-art .b4{--x:82%;--w:30%}
-}
-
 /* atuação */
 .atuacao{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,6vw,96px);align-items:start}
 .atuacao .pontos{margin-top:6px}
@@ -256,3 +240,88 @@ p{margin:0 0 1em}
 .texto p:not(.eyebrow){font-size:18px;line-height:1.6}
 @media (min-width:1025px){.pilar h3{min-height:2.3em}}
 [data-theme="dark"] .on-dark:not(.hero){border-top:1px solid var(--grafite-3);border-bottom:1px solid var(--grafite-3)}
+
+/* ===== Ornamentos do triângulo · PROPOSTO =====
+   Peças da vetorização técnica do símbolo oficial (img/orn/), usadas como grafismo: o símbolo inteiro recortado pela borda,
+   o contorno, o eco deslocado, as peças soltas e a vista explodida. Precedente aprovado: fragmento do símbolo no papel timbrado.
+   O logotipo do cabeçalho e do rodapé segue o arquivo oficial, sem alteração. */
+:root{--orn-tinta:rgba(255,106,0,.11);--orn-linha:rgba(255,106,0,.34);--orn-massa:var(--grafite-2)}
+[data-theme="dark"]{--orn-tinta:rgba(255,106,0,.075);--orn-linha:rgba(255,106,0,.26)}
+.orn-host{position:relative;overflow:hidden;isolation:isolate}
+.orn{position:absolute;display:block;z-index:-1;pointer-events:none;aspect-ratio:196/194;background:currentColor;
+  -webkit-mask:var(--m) no-repeat center/100% 100%;mask:var(--m) no-repeat center/100% 100%}
+.m-simbolo{--m:url(../img/orn/simbolo.svg)}
+.m-contorno{--m:url(../img/orn/contorno.svg)}
+.m-contorno-fino{--m:url(../img/orn/contorno-fino.svg)}
+.m-traco{--m:url(../img/orn/p-traco.svg)}
+.m-barra-p{--m:url(../img/orn/p-barra.svg)}
+.m-canto{--m:url(../img/orn/p-canto.svg)}
+.m-base{--m:url(../img/orn/p-base.svg)}
+
+/* topo: o símbolo em escala de fachada, recortado à direita, em camadas (massa, eco, contorno e duas peças em laranja) */
+.hero-art{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero-art .grid{position:absolute;inset:0;background:repeating-linear-gradient(120deg,transparent 0 46px,rgba(255,255,255,.035) 46px 47px);-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 75%);mask-image:linear-gradient(90deg,transparent 35%,#000 75%)}
+.h-sim{position:absolute;height:114%;aspect-ratio:196/194;right:-7%;bottom:-13%}
+.h-sim .orn{inset:0;z-index:0;width:100%;height:100%}
+.h-massa{color:var(--orn-massa)}
+.h-linha{color:rgba(255,106,0,.55)}
+.h-eco{color:rgba(255,255,255,.12);transform:translate(-7%,-6%)}
+.h-cor{color:var(--allus-laranja)}
+@media (min-width:901px) and (max-width:1180px){.h-sim{right:-22%}}
+@media (max-width:900px){
+  .hero{min-height:auto}
+  .hero > .wrap{padding-top:0;padding-bottom:40px}
+  .hero-art{position:relative;inset:auto;display:block;height:150px;margin:0 0 32px;overflow:hidden}
+  .hero-art .grid{-webkit-mask-image:linear-gradient(90deg,transparent 10%,#000 70%);mask-image:linear-gradient(90deg,transparent 10%,#000 70%)}
+  .hero-art{height:170px;margin-bottom:24px}
+  .h-sim{height:400px;right:-60px;top:14px;bottom:auto}
+}
+@media (max-width:560px){.h-sim{height:360px;right:-120px}}
+
+/* seções claras: contorno e massa em laranja tênue, sempre fora da área de leitura principal */
+.o-atuacao{color:var(--orn-linha);height:min(78%,560px);left:-150px;bottom:-34%}
+.o-solucoes{color:var(--orn-tinta);height:125%;right:-14%;top:-30%}
+[data-theme="dark"] .o-solucoes{color:rgba(255,255,255,.035)}
+.o-tec{color:var(--orn-tinta);height:120%;left:-9%;bottom:-38%}
+.o-contato{color:var(--orn-linha);height:118%;right:-24%;bottom:-62%}
+@media (max-width:900px){
+  .o-atuacao{height:300px;left:auto;right:-170px;bottom:-200px}
+  .o-solucoes{height:520px;right:-240px;top:-120px}
+  .o-tec{height:520px;left:-200px;bottom:-160px}
+  .o-contato{height:380px;right:-180px;bottom:-160px}
+}
+
+/* conceito: vista explodida do símbolo; as peças se encaixam sobre o contorno-guia quando a seção aparece */
+.conceito-lado{display:grid;grid-template-columns:1fr auto;gap:20px 40px;align-items:end}
+.conceito-lado .lead{margin:0}
+.explode{position:relative;width:clamp(150px,15vw,210px);aspect-ratio:196/194}
+.explode .orn{inset:0;width:100%;height:100%;z-index:0}
+.x-guia{color:rgba(255,255,255,.22)}
+.x-p{color:var(--allus-laranja);transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .25s,opacity .8s ease .25s}
+.x1{transform:translate(-14%,-12%)}
+.x2{transform:translate(-26%,12%);color:rgba(255,106,0,.75)}
+.x3{transform:translate(18%,-10%)}
+.x4{transform:translate(8%,16%);color:rgba(255,106,0,.85)}
+.explode.in .x-p{transform:none;color:var(--allus-laranja)}
+.explode.in:hover .x1{transform:translate(-7%,-6%)}
+.explode.in:hover .x2{transform:translate(-13%,6%)}
+.explode.in:hover .x3{transform:translate(9%,-5%)}
+.explode.in:hover .x4{transform:translate(4%,8%)}
+@media (max-width:900px){.conceito-lado{grid-template-columns:1fr}.explode{width:150px;margin:8px 0 0 40px}}
+@media (prefers-reduced-motion:reduce){.x-p{transition:none;transform:none!important;color:var(--allus-laranja)}}
+
+/* rodapé e páginas internas */
+.o-foot{color:var(--grafite-3);height:150%;right:-15%;top:-18%}
+@media (max-width:900px){.o-foot{height:420px;right:-200px;top:auto;bottom:-120px}}
+.o-topo{color:var(--orn-linha);height:250px;right:-50px;top:-70px}
+@media (min-width:1400px){.o-topo{right:calc((100vw - var(--wrap))/2 - 150px)}}
+.o-topo-cor{color:var(--allus-laranja);opacity:.9}
+.page-top .wrap{position:relative}
+@media (max-width:900px){.o-topo{height:220px;right:-70px;top:-60px}.page-top{padding-top:180px}}
+.o-hist{color:var(--orn-tinta);height:120%;left:-12%;bottom:-40%}
+[data-theme="dark"] .o-hist{color:rgba(255,255,255,.035)}
+.o-cta{color:var(--orn-massa);height:240%;right:-6%;top:-60%}
+.o-cta-l{color:rgba(255,106,0,.4)}
+@media (max-width:900px){.o-cta{height:420px;right:-200px;top:-80px}}
+.o-curto{height:180px;top:-50px}
+@media (max-width:1279px){.o-curto.o-topo-cor{display:none}}
