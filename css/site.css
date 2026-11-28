@@ -325,3 +325,46 @@ p{margin:0 0 1em}
 @media (max-width:900px){.o-cta{height:420px;right:-200px;top:-80px}}
 .o-curto{height:180px;top:-50px}
 @media (max-width:1279px){.o-curto.o-topo-cor{display:none}}
+
+/* ===== Microinterações · zoom leve no hover (só com mouse e sem redução de movimento) ===== */
+.tech li{position:relative}
+.tech li::after{content:"";position:absolute;top:16px;right:16px;width:21px;height:10px;background:var(--allus-laranja);opacity:0;transform:translateX(-6px);
+  -webkit-mask:url(../img/orn/barra.svg) repeat-x left center/10px 10px;mask:url(../img/orn/barra.svg) repeat-x left center/10px 10px;transition:opacity .3s,transform .3s}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  /* cartões de solução: sobem e aproximam; a imagem dá um zoom curto */
+  .js .card.reveal.in,.card{transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .3s}
+  .js .card.reveal.in:hover,.card:hover{transform:translateY(-6px) scale(1.02);border-color:var(--allus-laranja)}
+  .card figure img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .card:hover figure img{transform:scale(1.07)}
+  .card .h3{transition:color .3s}
+  .card:hover .h3{color:var(--accent-text)}
+  /* tecnologias: a célula cresce um pouco, o ícone sobe e aparece o "//" do símbolo */
+  .tech li{transition:transform .35s cubic-bezier(.2,.7,.2,1),background-color .3s,box-shadow .35s}
+  .tech li:hover{transform:scale(1.04);z-index:1;background:var(--surface);box-shadow:0 14px 34px rgba(13,17,23,.12)}
+  [data-theme="dark"] .tech li:hover{box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  .tech svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .tech li:hover svg{transform:translateY(-3px) scale(1.14)}
+  .tech li:hover::after{opacity:1;transform:none}
+  /* linhas do topo, pontos de atuação e princípios */
+  .hero-foot .k,.hero-foot b{display:inline-block;transition:transform .3s,color .2s}
+  .hero-foot a:hover .k{transform:translateX(4px)}
+  .hero-foot a:hover b{transform:translateX(2px)}
+  .pontos li{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  .pontos li:hover{transform:translateX(8px)}
+  .pontos .n{display:inline-block;transition:transform .3s}
+  .pontos li:hover .n{transform:scale(1.25)}
+  .js .pilar.reveal.in{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .js .pilar.reveal.in:hover{transform:translateY(-6px)}
+  .pilar h3,.pilar .num{transition:color .3s,transform .3s}
+  .pilar:hover h3{color:var(--allus-laranja)}
+  .pilar:hover .num{transform:translateX(6px)}
+  /* botões, logo da página Sobre e dados */
+  .btn{transition:transform .25s cubic-bezier(.2,.7,.2,1),background-color .2s,box-shadow .2s,color .2s}
+  .btn:not([aria-disabled="true"]):hover{transform:translateY(-2px)}
+  .placa-logo{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .placa-logo:hover{transform:scale(1.025)}
+  .dados div{transition:background-color .25s,padding .25s}
+  .dados div:hover{background:linear-gradient(90deg,rgba(255,106,0,.07),transparent 70%);padding-left:10px}
+  .pessoa{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s}
+  .pessoa:hover{transform:translateY(-4px);border-color:var(--allus-laranja)}
+}
